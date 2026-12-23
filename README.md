@@ -1,46 +1,72 @@
-# Tsuru Launcher
+<img src="https://capsule-render.vercel.app/api?type=rect&color=6366f1&height=2&width=100%">
 
-> Tauri + Rust Minecraft Launcher als Lernprojekt, noch in Entwicklung, kein Cracked/Offline-Bypass.
+# <p align="center"> <img src="docs/Square310x310Logo.png" width="40">Tsuru Launcher </p>
 
-Minimalistischer Minecraft-Launcher auf Tauri v2.
 
-## Über dieses Projekt
+<p align="center">
+<sub><b>MINECRAFT: JAVA EDITION LAUNCHER FOR WINDOWS</b></sub>
+</p>
 
-Tsuru ist ein privates Lernprojekt, um Tauri, Rust und die Launcher-Abläufe von Minecraft (Versionsmanifest, Bibliotheken, Assets, Mod-Loader) zu verstehen. Es ist noch in Entwicklung, vieles ist unfertig und kann sich jederzeit ändern.
 
-Das Projekt ist ausdrücklich **kein Cracked-Launcher oder Hack-Launcher** und enthält keine Funktionen, um den Kauf von Minecraft oder die Anmeldung bei Servern zu umgehen. Wer spielen will, braucht Minecraft: Java Edition.
+<p align="center">
+<b>Tsuru Launcher</b> is a lightweight desktop launcher that brings instances, mods, modpacks and your own servers together in one place. <br>
+</p>
 
-## Discord Rich Presence
-Der Launcher kann in Discord anzeigen, dass er geöffnet ist oder welche Instanz gerade gespielt wird. In den Einstellungen lässt sich das ein- und ausschalten.
+<p align="center">
+Install mods from Modrinth and CurseForge, check them for conflicts before they reach your game, and host a server for your friends.<br>
+The entire setup is a single small installer, and updates arrive as signed packages directly inside the launcher.
+</p>
 
-## Was funktioniert
-- Instanzen anlegen, starten, beenden, löschen, Ordner öffnen
-- Release- und Snapshot-Versionen von Mojang
-- Download von Client, Bibliotheken, Natives und Assets (parallel)
-- Spielausgabe live im Protokoll
-- Lokaler Offline-Modus (nach Verifikation), RAM und optional ein eigener Java-Pfad in den Einstellungen
-- Java wird automatisch von Mojang geladen (passend zur Minecraft-Version, getrennt pro Runtime). Ein eigener Java-Pfad in den Einstellungen hat Vorrang
-- Mod-Loader Fabric und Quilt (neueste stabile Loader-Version wird automatisch gewählt)
-- Mods-Tab: installierte Mods ein-/ausschalten und entfernen, Mods über Modrinth suchen und installieren (Pflicht-Abhängigkeiten wie Fabric API kommen automatisch mit)
-- Mod-Updates: installierte Mods werden über ihren Hash bei Modrinth erkannt, neuere Versionen einzeln oder alle auf einmal installiert
-- Mod-Details: Beschreibung (README) anzeigen und jede beliebige Version installieren, auch ältere oder für andere Minecraft-Versionen
-- Kompatibilitätsprüfung (Daten von Modrinth): vor jeder Installation oder Aktualisierung wird auf Inkompatibilitäten mit installierten Mods, fest verlangte Abhängigkeitsversionen und fehlende Pflicht-Abhängigkeiten geprüft, mit Rückfrage bei Problemen. Die Versionsliste zeigt Warnungen pro Version, die Mod-Liste Probleme des aktuellen Zustands und Konflikte durch ausstehende Updates. „Alle aktualisieren“ fragt bei riskanten Updates nach
-- Reiter „Shader“: Shader-Pakete bei Modrinth suchen und installieren (passend zur Minecraft-Version und zu Iris), installierte Shader entfernen. Iris samt Sodium lässt sich mit einem Klick nachinstallieren
-- Reiter „Optimierung“: Leistungs-Mods (Sodium, Lithium, FerriteCore, Particle Core, BadOptimizations, More Culling u. a.) mit Konfliktprüfung installieren, Arbeitsspeicher und Java-Argumente pro Instanz einstellen, Grafikprofile für die options.txt anwenden
-- Discord Rich Presence (optional, abschaltbar)
+<p align="center">
+<sub><b>DOWNLOAD</b></sub>
+</p>
 
-## Noch nicht enthalten
-- Microsoft-Login (aktuell nur lokaler Offline-Modus)
-- Forge und NeoForge
-- Modpacks
-- SHA1-Prüfung der Downloads
-- Sehr alte Versionen (vor 1.6) mit "virtual"-Assets
+<p align="center">
+<a href="../../releases/latest"><b>Get the latest release</b></a>
+</p>
 
-Die Kompatibilitätsprüfung kennt nur, was Autoren bei Modrinth eintragen. Konflikte, die dort fehlen, und Mods ohne Modrinth-Eintrag werden nicht erkannt.
+---
+<br>
 
-## Daten
-Alles liegt im App-Datenordner (z. B. `~/.local/share/app.tsuru.launcher`):
-`instances/<id>/minecraft` ist das Spielverzeichnis, `versions`, `libraries` und `assets` sind geteilt.
 
-## Rechtliches
-Tsuru ist ein inoffizielles Projekt und steht in keiner Verbindung zu Mojang Studios, Microsoft, Modrinth oder Discord. „Minecraft“ ist eine Marke von Mojang Studios. Spieldateien werden direkt von den offiziellen Mojang-Servern geladen, Mods und Shader von Modrinth.
+<p align="center">At its core, Tsuru Launcher is designed around <code>simplicity</code>, <code>compatibility</code>, and <code>control</code>.<br> Every instance keeps its own game folder, with support for Vanilla, Fabric, Quilt and NeoForge. Before a mod is installed, its required dependencies are fetched and checked against the mods already present. Resource packs, data packs and shaders can be searched and installed from within the launcher, and existing setups can be imported from the official launcher, Prism, MultiMC or CurseForge while the originals stay untouched.
+</p>
+
+<p align="center">
+Playing together is built in. Create Vanilla, Fabric, NeoForge or Paper servers with a live console, whitelist management and UPnP port opening. Paper and Fabric servers can also welcome Bedrock players through Geyser and Floodgate.
+</p>
+
+<p align="center">
+Your worlds and your account are looked after. Worlds can be backed up as <code>.zip</code> files, manually or automatically. Sign-in uses Microsoft's device code flow, so you enter your password only on Microsoft's own website, and the login token is kept in the Windows credential store.
+</p>
+
+<p align="center">
+<b>Note:</b> A Microsoft account that owns Minecraft: Java Edition is required, including for offline play. Windows SmartScreen may warn you during installation, choose "More info" and then "Run anyway" only if you downloaded the file from this repository.
+</p>
+
+<p align="center">
+<sub><b>SPECIFICATIONS</b></sub>
+</p>
+
+<pre>Platform:                      Windows 10 and 11 (64-bit)</pre>
+<pre>Game Loaders:                  Vanilla, Fabric, Quilt, NeoForge</pre>
+<pre>Server Types:                  Vanilla, Fabric, NeoForge, Paper</pre>
+<pre>Content Sources:               Modrinth and CurseForge (mods), Modrinth (modpacks, packs, shaders)</pre>
+<pre>Modpack Format:                .mrpack import and export</pre>
+<pre>Extras:                        Skin and cape manager, screenshot gallery, Discord Rich Presence</pre>
+
+<p align="center">
+<sub><b>FEEDBACK</b></sub>
+</p>
+
+<p align="center">
+Found a bug or have an idea? Open an <a href="../../issues">issue</a>.
+</p> <br>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=6366f1&height=2&width=100%">
+
+<p align="center">
+<sub>TSURU LAUNCHER · © 2026 ch-xedt · ALL RIGHTS RESERVED</sub><br>
+<sub>FREE TO USE. YOU MAY SHARE THE UNMODIFIED INSTALLER FREE OF CHARGE. SELLING OR MODIFYING IT IS NOT PERMITTED.</sub><br>
+<sub>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</sub>
+</p>
