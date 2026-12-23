@@ -18,11 +18,11 @@ The entire setup is a single small installer, and updates arrive as signed packa
 </p>
 
 <p align="center">
-<sub><b>DOWNLOAD</b></sub>
+<sub><b>LINKS</b></sub>
 </p>
 
 <p align="center">
-<a href="../../releases/latest"><b>Get the latest release</b></a>
+<a href="../../releases/latest"><b>Download latest release</b></a> &nbsp;·&nbsp; <a href="https://ch-xedt.github.io/Tsuru-Launcher/"><b>Visit website</b></a>
 </p>
 
 ---
@@ -66,7 +66,7 @@ Found a bug or have an idea? Open an <a href="../../issues">issue</a>.
 <img src="https://capsule-render.vercel.app/api?type=rect&color=5ccb9a&height=2&width=100%">
 
 <p align="center">
-<sub>TSURU LAUNCHER · © 2026 ch-xedt · ALL RIGHTS RESERVED</sub><br>
+<sub><a href="https://ch-xedt.github.io/Tsuru-Launcher/">TSURU LAUNCHER</a> · © 2026 ch-xedt · ALL RIGHTS RESERVED</sub><br>
 <sub>FREE TO USE. YOU MAY SHARE THE UNMODIFIED INSTALLER FREE OF CHARGE. SELLING OR MODIFYING IT IS NOT PERMITTED.</sub><br>
 <sub>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</sub>
 </p>
