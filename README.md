@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=rect&color=6366f1&height=2&width=100%">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=5ccb9a&height=2&width=100%">
 
 # <p align="center"> <img src="docs/Square310x310Logo.png" width="40"> Tsuru Launcher </p>
 
@@ -63,7 +63,7 @@ Your worlds and your account are looked after. Worlds can be backed up as <code>
 Found a bug or have an idea? Open an <a href="../../issues">issue</a>.
 </p> <br>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=6366f1&height=2&width=100%">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=5ccb9a&height=2&width=100%">
 
 <p align="center">
 <sub>TSURU LAUNCHER · © 2026 ch-xedt · ALL RIGHTS RESERVED</sub><br>
