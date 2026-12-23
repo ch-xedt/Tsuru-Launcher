@@ -1,0 +1,457 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsuru Launcher</title>
+<link rel="icon" type="image/png" href="docs/Square310x310Logo.png">
+<meta name="description" content="A calm, clean Minecraft: Java Edition launcher for Windows with mods, modpacks and your own servers.">
+<style>
+
+:root {
+  --bg: #131519;
+  --side: #191c22;
+  --raised: #252a33;
+  --line: #272c35;
+  --text: #e8eaee;
+  --dim: #8f97a4;
+  --accent: #5ccb9a;
+  --ink: #0b2a1d;
+  color-scheme: dark;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+.wrap {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.brand::before,.dot {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+header {
+  text-align: center;
+  padding: 56px 0 40px;
+}
+h1 {
+  font-size: clamp(2rem,6vw,3.25rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  font-weight: 600;
+}
+header p {
+  color: var(--dim);
+  max-width: 34em;
+  margin: 16px auto 28px;
+}
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 8px;
+}
+.btn:hover {
+  text-decoration: none;
+  filter: brightness(1.07);
+}
+small {
+  display: block;
+  color: var(--dim);
+  margin-top: 12px;
+}
+section {
+  padding-top: 80px;
+}
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  color: var(--dim);
+}
+footer {
+  margin-top: 96px;
+  border-top: 1px solid var(--line);
+  padding-block: 32px 48px;
+  color: var(--dim);
+  font-size: 13px;
+  text-align: center;
+  line-height: 2.2;
+}
+footer p:last-child {
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+@media(max-width:640px) {
+  dl div {
+    gap: 4px;
+  }
+  header {
+    padding-top: 32px;
+  }
+}
+body {
+  background: radial-gradient(900px 500px at 50% -100px,rgba(92,203,154,.11),transparent) no-repeat,var(--bg);
+}
+nav .links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 24px;
+  font-size: 14px;
+}
+nav .links a {
+  color: var(--dim);
+}
+nav .links a:hover {
+  color: var(--text);
+}
+header {
+  padding: 72px 0 56px;
+}
+h1 {
+  font-size: clamp(2.4rem,7vw,4.2rem);
+  letter-spacing: -.035em;
+  font-weight: 650;
+}
+.btn {
+  padding: 14px 32px;
+  box-shadow: 0 0 28px -6px rgba(92,203,154,.45);
+}
+h3 {
+  font-size: 1.9rem;
+  letter-spacing: -.02em;
+  margin-bottom: 24px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 12px;
+}
+.grid div {
+  grid-column: span 2;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+}
+.grid div.wide {
+  grid-column: span 3;
+}
+.grid h4 {
+  margin-bottom: 6px;
+}
+.grid p,details p {
+  color: var(--dim);
+  font-size: 15px;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+details p {
+  margin-top: 8px;
+}
+.end {
+  text-align: center;
+}
+@media(max-width:640px) {
+  .grid div,.grid div.wide {
+    grid-column: 1/-1;
+  }
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.steps li {
+  counter-increment: step;
+  border-top: 2px solid var(--accent);
+  padding-top: 16px;
+}
+.steps h4::before {
+  content: counter(step) ". ";
+  color: var(--accent);
+}
+.steps p {
+  color: var(--dim);
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+.lead {
+  color: var(--dim);
+  margin: -12px 0 24px;
+}
+
+
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  dl div {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <span class="brand">Tsuru Launcher</span>
+  <span class="links">
+    <a href="#features">Features</a>
+    <a href="#faq">Questions</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="#" data-link="">GitHub</a>
+  </span>
+</nav>
+
+<main class="wrap">
+
+  <header>
+    <h1>Pick your world. Press play.</h1>
+    <p>A clean Minecraft: Java Edition launcher for Windows. Mods, modpacks and your own server, all in one calm place.</p>
+    <a class="btn" href="#" data-link="/releases/latest">Download for Windows</a>
+    <small><span class="size" data-after=" · "></span>Free to use. Requires a Microsoft account that owns Minecraft.</small>
+  </header>
+
+
+  <ol class="steps">
+    <li>
+      <h4>Sign in</h4>
+      <p>Use your Microsoft account on Microsoft’s own website.</p>
+    </li>
+    <li>
+      <h4>Create an instance</h4>
+      <p>Pick a version and a loader, then add your mods.</p>
+    </li>
+    <li>
+      <h4>Press play</h4>
+      <p>The launcher downloads what is needed and starts your game.</p>
+    </li>
+  </ol>
+
+
+  <section id="features">
+    <h3>Less setup, more playing</h3>
+    <div class="grid">
+      <div class="wide">
+        <h4>Mods, packs and more</h4>
+        <p>Download mods, modpacks, resource packs and data packs in a few clicks.</p>
+      </div>
+      <div class="wide">
+        <h4>Your own server</h4>
+        <p>Play together with friends, hosted on your own PC.</p>
+      </div>
+      <div>
+        <h4>Smooth performance</h4>
+        <p>Simple options help your game run better.</p>
+      </div>
+      <div>
+        <h4>Safe worlds</h4>
+        <p>Back up your worlds so your builds stay safe.</p>
+      </div>
+      <div>
+        <h4>Your style</h4>
+        <p>Change skins and capes, and add shaders.</p>
+      </div>
+      <div class="wide">
+        <h4>Easy switch</h4>
+        <p>Bring your worlds over from other launchers.</p>
+      </div>
+      <div class="wide">
+        <h4>All in one place</h4>
+        <p>Versions, settings and screenshots, neatly sorted.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="why">
+    <h3>Why Tsuru Launcher?</h3>
+    <dl>
+      <div>
+        <dt>Lightweight</dt>
+        <dd>The installer is under 5 MB, and the launcher stays out of your way while you play.</dd>
+      </div>
+      <div>
+        <dt>Free and ad-free</dt>
+        <dd>No price and no ads inside the launcher.</dd>
+      </div>
+      <div>
+        <dt>Your rules</dt>
+        <dd>Change how your game feels in just a few clicks.</dd>
+      </div>
+      <div>
+        <dt>Fewer mod conflicts</dt>
+        <dd>Mods are checked before they are installed.</dd>
+      </div>
+    </dl>
+  </section>
+
+  
+  <section id="safety">
+    <h3>Your stuff stays yours</h3>
+    <div class="grid">
+      <div>
+        <h4>Safe sign-in</h4>
+        <p>You enter your password only on Microsoft’s own website.</p>
+      </div>
+      <div>
+        <h4>Your files</h4>
+        <p>Worlds and instances are stored on your own computer.</p>
+      </div>
+      <div>
+        <h4>Signed updates</h4>
+        <p>Launcher updates are signed and checked before they are installed.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="faq">
+    <h3>Questions</h3>
+    <details>
+      <summary>Do I need to own Minecraft?</summary>
+      <p>Yes. You sign in with a Microsoft account that owns Minecraft: Java Edition.</p>
+    </details>
+    <details>
+      <summary>Why does Windows warn me during installation?</summary>
+      <p>New programs without a code signing certificate often trigger SmartScreen. If you downloaded the file from our GitHub releases, choose “More info” and then “Run anyway”.</p>
+    </details>
+    <details>
+      <summary>Can I keep my worlds?</summary>
+      <p>Yes. You can copy them over from other launchers, and the originals stay as they are.</p>
+    </details>
+    <details>
+      <summary>Can I play with friends?</summary>
+      <p>Yes. Join any server you like or start your own right in the launcher.</p>
+    </details>
+    <details>
+      <summary>Is it free and safe?</summary>
+      <p>Yes. Tsuru Launcher is completely free and does not collect any data.</p>
+    </details>
+  </section>
+
+
+  <section id="feedback">
+    <h3>Help shape Tsuru</h3>
+    <p class="lead">Missing something or found a bug? Tell us on GitHub. You need a free GitHub account.</p>
+    <div class="grid">
+      <div class="wide">
+        <h4>Suggest a feature</h4>
+        <p>Describe what you would like Tsuru to do.</p>
+        <p><a href="#" data-link="/issues/new?labels=enhancement">Request a feature →</a></p>
+      </div>
+      <div class="wide">
+        <h4>Report a problem</h4>
+        <p>Tell us what happened and what you were doing at the time.</p>
+        <p><a href="#" data-link="/issues/new?labels=bug">Report an issue →</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="end">
+    <h3>Ready when you are</h3>
+    <a class="btn" href="#" data-link="/releases/latest">Download for Windows</a>
+    <small>Windows 10 and 11, 64-bit<span class="size" data-before=" · "></span></small>
+  </section>
+</main>
+
+
+<footer class="wrap">
+  <p><a href="#" data-link="/blob/main/PRIVACY.md">Privacy</a> &nbsp; <a href="#" data-link="/blob/main/THIRD-PARTY-LICENSES.txt">Third-party licenses</a></p>
+  <p>Tsuru Launcher © 2026 ch-xedt. All rights reserved.</p>
+  <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+</footer>
+
+<script>
+const REPO = "ch-xedt/Tsuru-Launcher";
+
+document.querySelectorAll("[data-link]").forEach(a => {
+  a.href = "https://github.com/" + REPO + a.dataset.link;
+});
+
+fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(release => {
+    const file = release?.assets.find(a => a.name.endsWith(".exe"))
+      ?? release?.assets.find(a => a.name.endsWith(".msi"));
+    if (!file) return;
+    document.querySelectorAll('[data-link="/releases/latest"]').forEach(a => a.href = file.browser_download_url);
+    const mb = (file.size / 1024 / 1024).toFixed(1);
+    document.querySelectorAll(".size").forEach(s => s.textContent = (s.dataset.before ?? "") + mb + " MB" + (s.dataset.after ?? ""));
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
