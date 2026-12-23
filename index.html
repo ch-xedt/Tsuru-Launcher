@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,7 +7,6 @@
 <link rel="icon" type="image/png" href="docs/Square310x310Logo.png">
 <meta name="description" content="A calm, clean Minecraft: Java Edition launcher for Windows with mods, modpacks and your own servers.">
 <style>
-
 :root {
   --bg: #131519;
   --side: #191c22;
@@ -20,34 +18,18 @@
   --ink: #0b2a1d;
   color-scheme: dark;
 }
-
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 body {
-  background: var(--bg);
+  background: radial-gradient(900px 500px at 50% -100px,rgba(92,203,154,.11),transparent) no-repeat,var(--bg);
   color: var(--text);
   font: 16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
 }
-.wrap {
-  max-width: 960px;
-  margin-inline: auto;
-  padding-inline: 20px;
-}
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-a:hover {
-  text-decoration: underline;
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
+.wrap { max-width: 960px; margin-inline: auto; padding-inline: 20px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 nav {
   display: flex;
   justify-content: space-between;
@@ -55,59 +37,55 @@ nav {
   padding-top: 20px;
   padding-bottom: 20px;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-}
-.brand::before,.dot {
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.brand::before, .dot {
   content: "";
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
 }
-header {
-  text-align: center;
-  padding: 56px 0 40px;
+nav .links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 24px;
+  font-size: 14px;
 }
+nav .links a { color: var(--dim); }
+nav .links a:hover { color: var(--text); }
+header { text-align: center; padding-top: 72px; }
 h1 {
-  font-size: clamp(2rem,6vw,3.25rem);
+  font-size: clamp(2.4rem,7vw,4.2rem);
   line-height: 1.15;
-  letter-spacing: -.02em;
-  font-weight: 600;
+  letter-spacing: -.035em;
+  font-weight: 650;
 }
-header p {
-  color: var(--dim);
-  max-width: 34em;
-  margin: 16px auto 28px;
-}
+header p { color: var(--dim); max-width: 34em; margin: 16px auto 28px; }
 .btn {
   display: inline-block;
   background: var(--accent);
   color: var(--ink);
   font-weight: 600;
-  padding: 12px 28px;
+  padding: 14px 32px;
   border-radius: 8px;
+  box-shadow: 0 0 28px -6px rgba(92,203,154,.45);
 }
-.btn:hover {
-  text-decoration: none;
-  filter: brightness(1.07);
+.btn:hover { text-decoration: none; filter: brightness(1.07); }
+small { display: block; color: var(--dim); margin-top: 12px; }
+
+.app-frame {
+  margin-top: 56px;
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 80px -30px rgba(92,203,154,.35);
 }
-small {
-  display: block;
-  color: var(--dim);
-  margin-top: 12px;
-}
-section {
-  padding-top: 80px;
-}
-h3 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
+.app-screenshot { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+section { padding-top: 80px; }
+h3 { font-size: 1.9rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 24px; }
 dl div {
   display: grid;
   grid-template-columns: 200px 1fr;
@@ -115,12 +93,35 @@ dl div {
   padding: 18px 0;
   border-top: 1px solid var(--line);
 }
-dt {
-  font-weight: 600;
+dt { font-weight: 600; }
+dd { color: var(--dim); }
+.grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 12px; }
+.grid div {
+  grid-column: span 2;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
 }
-dd {
-  color: var(--dim);
+.grid div.wide { grid-column: span 3; }
+.grid h4 { margin-bottom: 6px; }
+.grid p, details p { color: var(--dim); font-size: 15px; }
+details { border-top: 1px solid var(--line); padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 8px; }
+.end { text-align: center; }
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 80px;
 }
+.steps li { counter-increment: step; border-top: 2px solid var(--accent); padding-top: 16px; }
+.steps h4::before { content: counter(step) ". "; color: var(--accent); }
+.steps p { color: var(--dim); font-size: 15px; }
+.lead { color: var(--dim); margin: -12px 0 24px; }
 footer {
   margin-top: 96px;
   border-top: 1px solid var(--line);
@@ -130,142 +131,21 @@ footer {
   text-align: center;
   line-height: 2.2;
 }
-footer p:last-child {
-  font-size: 11px;
-  line-height: 1.6;
-  margin-top: 12px;
-}
-@media(max-width:640px) {
-  dl div {
-    gap: 4px;
-  }
-  header {
-    padding-top: 32px;
-  }
-}
-body {
-  background: radial-gradient(900px 500px at 50% -100px,rgba(92,203,154,.11),transparent) no-repeat,var(--bg);
-}
-nav .links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px 24px;
-  font-size: 14px;
-}
-nav .links a {
-  color: var(--dim);
-}
-nav .links a:hover {
-  color: var(--text);
-}
-header {
-  padding: 72px 0 56px;
-}
-h1 {
-  font-size: clamp(2.4rem,7vw,4.2rem);
-  letter-spacing: -.035em;
-  font-weight: 650;
-}
-.btn {
-  padding: 14px 32px;
-  box-shadow: 0 0 28px -6px rgba(92,203,154,.45);
-}
-h3 {
-  font-size: 1.9rem;
-  letter-spacing: -.02em;
-  margin-bottom: 24px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(6,1fr);
-  gap: 12px;
-}
-.grid div {
-  grid-column: span 2;
-  background: var(--side);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 24px;
-}
-.grid div.wide {
-  grid-column: span 3;
-}
-.grid h4 {
-  margin-bottom: 6px;
-}
-.grid p,details p {
-  color: var(--dim);
-  font-size: 15px;
-}
-details {
-  border-top: 1px solid var(--line);
-  padding: 16px 0;
-}
-summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-details p {
-  margin-top: 8px;
-}
-.end {
-  text-align: center;
-}
-@media(max-width:640px) {
-  .grid div,.grid div.wide {
-    grid-column: 1/-1;
-  }
-}
-.steps {
-  list-style: none;
-  counter-reset: step;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.steps li {
-  counter-increment: step;
-  border-top: 2px solid var(--accent);
-  padding-top: 16px;
-}
-.steps h4::before {
-  content: counter(step) ". ";
-  color: var(--accent);
-}
-.steps p {
-  color: var(--dim);
-  font-size: 15px;
-}
-@media (max-width: 640px) {
-  .steps {
-    grid-template-columns: 1fr;
-  }
-}
-.lead {
-  color: var(--dim);
-  margin: -12px 0 24px;
-}
-
-
-html {
-  scrollbar-width: none;
-}
-html::-webkit-scrollbar {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  dl div {
-    grid-template-columns: 1fr;
-  }
-}
 footer p:first-child {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 4px 28px;
   margin-bottom: 8px;
+}
+footer p:last-child { font-size: 11px; line-height: 1.6; margin-top: 12px; }
+
+@media (max-width: 640px) {
+  header { padding-top: 32px; }
+  .app-frame { margin-top: 40px; }
+  .grid div, .grid div.wide { grid-column: 1/-1; }
+  .steps { grid-template-columns: 1fr; margin-top: 56px; }
+  dl div { grid-template-columns: 1fr; gap: 4px; }
 }
 </style>
 </head>
@@ -288,8 +168,10 @@ footer p:first-child {
     <p>A clean Minecraft: Java Edition launcher for Windows. Mods, modpacks and your own server, all in one calm place.</p>
     <a class="btn" href="#" data-link="/releases/latest">Download for Windows</a>
     <small><span class="size" data-after=" · "></span>Free to use. Requires a Microsoft account that owns Minecraft.</small>
+    <div class="app-frame">
+      <img src="docs/image.png" alt="Screenshot of Tsuru Launcher" class="app-screenshot">
+    </div>
   </header>
-
 
   <ol class="steps">
     <li>
@@ -305,7 +187,6 @@ footer p:first-child {
       <p>The launcher downloads what is needed and starts your game.</p>
     </li>
   </ol>
-
 
   <section id="features">
     <h3>Less setup, more playing</h3>
@@ -341,7 +222,6 @@ footer p:first-child {
     </div>
   </section>
 
-
   <section id="why">
     <h3>Why Tsuru Launcher?</h3>
     <dl>
@@ -364,7 +244,6 @@ footer p:first-child {
     </dl>
   </section>
 
-  
   <section id="safety">
     <h3>Your stuff stays yours</h3>
     <div class="grid">
@@ -383,7 +262,6 @@ footer p:first-child {
     </div>
   </section>
 
-  
   <section id="faq">
     <h3>Questions</h3>
     <details>
@@ -408,7 +286,6 @@ footer p:first-child {
     </details>
   </section>
 
-
   <section id="feedback">
     <h3>Help shape Tsuru</h3>
     <p class="lead">Missing something or found a bug? Tell us on GitHub. You need a free GitHub account.</p>
@@ -426,14 +303,12 @@ footer p:first-child {
     </div>
   </section>
 
-
   <section class="end">
     <h3>Ready when you are</h3>
     <a class="btn" href="#" data-link="/releases/latest">Download for Windows</a>
     <small>Windows 10 and 11, 64-bit<span class="size" data-before=" · "></span></small>
   </section>
 </main>
-
 
 <footer class="wrap">
   <p><a href="#" data-link="/discussions/categories/q-a">Get support</a> <a href="#" data-link="/blob/main/PRIVACY.md">Privacy</a> <a href="#" data-link="/blob/main/THIRD-PARTY-LICENSES.txt">Third-party licenses</a></p>
