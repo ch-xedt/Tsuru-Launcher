@@ -25,4 +25,5 @@ It is enabled by default. If Discord is running, it shows the instance name, Min
 
 ## Legal basis and your rights
 
+The launcher does not send any data to the developer. Data stays on your computer or goes directly to the services listed above.
 Data is processed to provide the features you use (Art. 6(1)(b) GDPR) and, for update checks and Rich Presence, based on a legitimate interest (Art. 6(1)(f) GDPR). Some services are located outside the EU. You have the right to access, correction, deletion, restriction, data portability and objection, and you may complain to a data protection authority. The privacy policies of the services above also apply.
