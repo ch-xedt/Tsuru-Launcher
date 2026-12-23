@@ -1,6 +1,6 @@
 <img src="https://capsule-render.vercel.app/api?type=rect&color=6366f1&height=2&width=100%">
 
-# <p align="center"> <img src="docs/Square310x310Logo.png" width="40">Tsuru Launcher </p>
+# <p align="center"> <img src="docs/Square310x310Logo.png" width="40"> Tsuru Launcher </p>
 
 
 <p align="center">
