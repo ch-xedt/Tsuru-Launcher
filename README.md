@@ -22,7 +22,7 @@ The entire setup is a single small installer, and updates arrive as signed packa
 </p>
 
 <p align="center">
-<a href="../../releases/latest"><b>Download latest release</b></a> &nbsp;·&nbsp; <a href="https://ch-xedt.github.io/Tsuru-Launcher/"><b>Visit website</b></a>
+<a href="../../releases/latest"><b>Download</b></a> &nbsp;·&nbsp; <a href="https://ch-xedt.github.io/Tsuru-Launcher/"><b>Website</b></a>
 </p>
 
 ---
