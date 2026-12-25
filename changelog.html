@@ -275,6 +275,8 @@ html::-webkit-scrollbar {
 }
 
 ::selection { background: rgba(92,203,154,.32); color: #fff; }
+.entry small a { color: inherit; text-decoration: none; }
+.entry small a:hover { color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -294,7 +296,7 @@ html::-webkit-scrollbar {
 
   <article class="entry">
     <h3>Version 0.2.0</h3>
-    <small>25 December 2026</small>
+    <small>25 December 2026 · <a data-tag="v0.2.0" href="https://github.com/ch-xedt/Tsuru-Launcher/releases/tag/v0.2.0">Download</a></small>
     <p>New features and fixes for Tsuru Launcher for Windows.</p>
     <h4>Added</h4>
     <ul>
@@ -317,7 +319,7 @@ html::-webkit-scrollbar {
 
   <article class="entry">
     <h3>Version 0.1.0</h3>
-    <small>23 December 2026</small>
+    <small>23 December 2026 · <a data-tag="v0.1.0" href="https://github.com/ch-xedt/Tsuru-Launcher/releases/tag/v0.1.0">Download</a></small>
     <p>The first release of Tsuru Launcher for Windows.</p>
     <!-- <ul>
       <li>Instances with Vanilla, Fabric, Quilt and NeoForge</li>
@@ -333,5 +335,17 @@ html::-webkit-scrollbar {
   <p>Tsuru Launcher © 2026 ch-xedt. All rights reserved.</p>
   <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
 </footer>
+<script>
+// Direkt auf die .exe verlinken; sonst bleibt der Link zur Release-Seite
+document.querySelectorAll("[data-tag]").forEach(a => {
+  fetch("https://api.github.com/repos/ch-xedt/Tsuru-Launcher/releases/tags/" + a.dataset.tag)
+    .then(r => r.ok ? r.json() : null)
+    .then(release => {
+      const file = release?.assets.find(f => f.name.endsWith(".exe"));
+      if (file) a.href = file.browser_download_url;
+    })
+    .catch(() => {});
+});
+</script>
 </body>
 </html>
