@@ -28,6 +28,7 @@ The entire setup is a single small installer, and updates arrive as signed packa
 ---
 <br>
 
+<img src="docs/image.png" width="100%">
 
 <p align="center">At its core, Tsuru Launcher is designed around <code>simplicity</code>, <code>compatibility</code>, and <code>control</code>.<br> Every instance keeps its own game folder, with support for Vanilla, Fabric, Quilt and NeoForge. Before a mod is installed, its required dependencies are fetched and checked against the mods already present. Resource packs, data packs and shaders can be searched and installed from within the launcher, and existing setups can be imported from the official launcher, Prism, MultiMC or CurseForge while the originals stay untouched.
 </p>
