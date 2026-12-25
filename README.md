@@ -52,9 +52,9 @@ Your worlds and your account are looked after. Worlds can be backed up as <code>
 <pre>Platform:                      Windows 10 and 11 (64-bit)</pre>
 <pre>Game Loaders:                  Vanilla, Fabric, Quilt, NeoForge</pre>
 <pre>Server Types:                  Vanilla, Fabric, NeoForge, Paper</pre>
-<pre>Content Sources:               Modrinth and CurseForge (mods), Modrinth (modpacks, packs, shaders)</pre>
+<pre>Content Sources:               Modrinth and CurseForge (mods, shaders), Modrinth (modpacks, packs)</pre>
 <pre>Modpack Format:                .mrpack import and export</pre>
-<pre>Extras:                        Skin and cape manager, screenshot gallery, Discord Rich Presence</pre>
+<pre>Extras:                        Skin and cape manager, screenshot gallery, Discord Rich Presence, Deep Compatibility Check</pre>
 
 <p align="center">
 <sub><b>FEEDBACK</b></sub>
