@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Changelog – Tsuru Launcher</title>
-<link rel="icon" type="image/png" href="logo.png">
+<title>Changelog</title>
+<link rel="icon" type="image/png" href="docs/Square310x310Logo.png">
 <style>
 
 :root {
@@ -258,25 +258,102 @@ html::-webkit-scrollbar {
     grid-template-columns: 1fr;
   }
 }
-.entry ul {
-  color: var(--dim);
-  padding-left: 20px;
-  margin-bottom: 8px;
-}
-.entry h4 {
-  margin: 12px 0 4px;
-}
-.entry small {
-  margin: -20px 0 8px;
-}
 .entry {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
   border-top: 1px solid var(--line);
-  padding: 32px 0 16px;
+  padding: 40px 0 24px;
+}
+.meta { align-self: start; position: sticky; top: 24px; }
+.meta h3 { font-size: 1.35rem; margin: 0; line-height: 1.3; }
+.meta small { margin: 4px 0 12px; }
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--accent);
+  border-radius: 99px;
+  padding: 1px 10px;
+}
+.intro { margin-bottom: 8px; }
+.entry h4 {
+  font-size: 1.15rem;
+  margin: 28px 0 4px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+.entry h5 { font-size: 15px; margin: 20px 0 6px; }
+.entry ul { color: var(--dim); padding-left: 20px; }
+.entry li { margin-bottom: 6px; }
+.entry li::marker { color: var(--accent); }
+.entry li b { color: inherit; font-weight: 600; }
+code { background: var(--raised); border-radius: 4px; padding: 1px 6px; font-size: .9em; }
+@media (max-width: 640px) {
+  .entry { grid-template-columns: 1fr; gap: 12px; }
+  .meta { position: static; }
 }
 
-::selection { background: rgba(92,203,154,.32); color: #fff; }
-.entry small a { color: inherit; text-decoration: none; }
-.entry small a:hover { color: var(--accent); text-decoration: none; }
+/* ---------- Feinschliff ---------- */
+html { scroll-behavior: smooth; }
+::selection { background: rgba(92, 203, 154, .28); }
+
+/* Oberkante hebt sich beim Überfahren dezent hervor */
+.entry { transition: border-color .25s ease; }
+.entry:hover { border-top-color: rgba(92, 203, 154, .5); }
+
+/* Abschnittsüberschriften: dezent, mit schwach auslaufender Linie */
+.entry h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  border-bottom: 0;
+  position: relative;
+  padding-bottom: 8px;
+}
+.entry h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(92, 203, 154, .4), transparent 60%);
+}
+
+/* „Latest“-Chip */
+.tag { box-shadow: 0 0 18px -4px rgba(92, 203, 154, .6); }
+
+/* Code */
+code {
+  font-family: ui-monospace, "Cascadia Code", SFMono-Regular, Menlo, Consolas, monospace;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+/* Listen etwas luftiger */
+.entry li { margin-bottom: 8px; }
+
+/* ---------- Artikel ruhiger ---------- */
+.entry { padding: 28px 0 16px; gap: 26px; }
+.entry:hover { border-top-color: var(--line); }
+
+/* Abschnittstitel ohne Akzentlinie, kompakter */
+.entry h4 { margin: 18px 0 4px; border-bottom: 0; padding-bottom: 4px; color: var(--text); }
+.entry h4::after { display: none; }
+
+/* Neutrale Aufzählungspunkte und weichere Hervorhebungen */
+.entry li::marker { color: var(--dim); }
+.entry li b { color: inherit; font-weight: 600; }
+
+/* Kompaktere Listen */
+.entry h5 { margin: 14px 0 4px; color: var(--dim); }
+.entry li { margin-bottom: 4px; }
+
+/* Meta links zurückhaltend */
+.meta h3 { font-size: 1.2rem; }
+
 </style>
 </head>
 <body>
@@ -295,8 +372,54 @@ html::-webkit-scrollbar {
 
 
   <article class="entry">
-    <h3>Version 0.2.0</h3>
-    <small>25 December 2026 · <a data-tag="v0.2.0" href="https://github.com/ch-xedt/Tsuru-Launcher/releases/tag/v0.2.0">Download</a></small>
+    <div class="meta">
+      <h3>Version 0.3.0</h3>
+      <small>26 December 2026</small>
+      <span class="tag">Latest</span>
+    </div>
+    <div>
+      <p class="intro">New features and improvements for Tsuru Launcher for Windows.</p>
+      <h4>Added</h4>
+      <ul>
+        <li><b>Export mod list:</b> writes a formatted text list as <code>&lt;Instance&gt; Mods.txt</code> to your Downloads folder</li>
+        <li><b>Install mods from a list:</b> installs mods from an exported list with a floating progress card</li>
+        <li><b>Disable all</b> and <b>Enable all</b> options for the mod list</li>
+        <li><b>Screenshots:</b> full-screen view, zoom, copy function, right-click context menu</li>
+        <li><b>New checksum verification (SHA-1/Size):</b> the Java runtime, Minecraft manifest, client JAR, asset index, libraries and assets are checked against expected values</li>
+        <li><b>Copy function</b> for the log</li>
+      </ul>
+      <h4>Fixed</h4>
+      <h5>UI/UX</h5>
+      <ul>
+        <li>New three-dot action menu instead of separate buttons on the Mods tab</li>
+        <li><b>Shader search:</b> search field and source switch in one row</li>
+        <li>Error message below the Play button has a close cross</li>
+        <li>One-time “Launcher updated” dialog with a “Changelog” button after a launcher update</li>
+        <li>Various CSS tweaks for context menu rows, the import card, the screenshot gallery, the log bar and more</li>
+      </ul>
+      <h5>Faster launcher and game starts</h5>
+      <ul>
+        <li>Duplicate check before launch only on changes</li>
+        <li>Minecraft session/token fetched in the background during launch</li>
+        <li>Noticeably faster and more efficient loading of the screenshot gallery</li>
+        <li>Update check now remembers its result for 10 instead of 5 minutes</li>
+        <li>Update search for server add-ons</li>
+        <li>Improved compatibility check and feedback for server mods (Fabric/NeoForge)</li>
+      </ul>
+      <h5>Server</h5>
+        <ul>
+        <li>Update search for server add-ons</li>
+        <li>Improved compatibility check and feedback for server mods (Fabric/NeoForge)</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry">
+    <div class="meta">
+      <h3>Version 0.2.0</h3>
+      <small>25 December 2026</small>
+    </div>
+    <div>
     <p>New features and fixes for Tsuru Launcher for Windows.</p>
     <h4>Added</h4>
     <ul>
@@ -315,11 +438,15 @@ html::-webkit-scrollbar {
       <li>Better conflict checks, with an additional dependency check based on the information in the JAR files, and faster thanks to parallel JAR downloads</li>
       <li>Fixed the “Install” button for multiloader bundles</li>
     </ul>
+      </div>
   </article>
 
   <article class="entry">
-    <h3>Version 0.1.0</h3>
-    <small>23 December 2026 · <a data-tag="v0.1.0" href="https://github.com/ch-xedt/Tsuru-Launcher/releases/tag/v0.1.0">Download</a></small>
+    <div class="meta">
+      <h3>Version 0.1.0</h3>
+      <small>23 December 2026</small>
+    </div>
+    <div>
     <p>The first release of Tsuru Launcher for Windows.</p>
     <!-- <ul>
       <li>Instances with Vanilla, Fabric, Quilt and NeoForge</li>
@@ -327,6 +454,7 @@ html::-webkit-scrollbar {
       <li>Your own servers, world backups and skins</li>
       <li>Import from other launchers</li>
     </ul> -->
+      </div>
   </article>
 
 </main>
@@ -335,17 +463,5 @@ html::-webkit-scrollbar {
   <p>Tsuru Launcher © 2026 ch-xedt. All rights reserved.</p>
   <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
 </footer>
-<script>
-// Direkt auf die .exe verlinken; sonst bleibt der Link zur Release-Seite
-document.querySelectorAll("[data-tag]").forEach(a => {
-  fetch("https://api.github.com/repos/ch-xedt/Tsuru-Launcher/releases/tags/" + a.dataset.tag)
-    .then(r => r.ok ? r.json() : null)
-    .then(release => {
-      const file = release?.assets.find(f => f.name.endsWith(".exe"));
-      if (file) a.href = file.browser_download_url;
-    })
-    .catch(() => {});
-});
-</script>
 </body>
 </html>
