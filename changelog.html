@@ -327,9 +327,13 @@ html { scroll-behavior: smooth; }
 
 /* Code */
 code {
-  font-family: ui-monospace, "Cascadia Code", SFMono-Regular, Menlo, Consolas, monospace;
-  border: 1px solid var(--line);
-  color: var(--text);
+  font-family: inherit;
+  font-size: .9em;
+  padding: 1px 7px;
+  background: rgba(92, 203, 154, .045);
+  border: 0;
+  border-radius: 6px;
+  color: #93aca5;
 }
 
 /* Listen etwas luftiger */
@@ -354,6 +358,13 @@ code {
 /* Meta links zurückhaltend */
 .meta h3 { font-size: 1.2rem; }
 
+
+/* Download als leise Umriss-Pille, passend zum „Latest“-Chip */
+.meta .dl { display: inline-block; font-size: 12px; font-weight: 600; color: var(--dim); border: 1px solid var(--line); border-radius: 99px; padding: 0 10px 2px; line-height: 17px; vertical-align: middle; opacity: .65; }
+.meta .tag { vertical-align: middle; }
+.meta .tag + .dl { margin-left: 6px; }
+.meta .dl:hover, .meta .dl:focus-visible { color: var(--text); border-color: var(--dim); text-decoration: none; opacity: 1; }
+
 </style>
 </head>
 <body>
@@ -373,9 +384,46 @@ code {
 
   <article class="entry">
     <div class="meta">
+      <h3>Version 0.4.0</h3>
+      <small>27 December 2026</small>
+      <span class="tag">Latest</span>
+      <a class="dl" data-version="0.4.0" href="https://github.com/ch-xedt/Tsuru-Launcher/releases/download/v0.4.0/Tsuru.Launcher_0.4.0_x64-setup.exe">Download</a>
+    </div>
+    <div>
+      <p class="intro">Fixes and new features for Tsuru Launcher for Windows.</p>
+      <h4>Added</h4>
+      <ul>
+        <li><b>Modrinth import:</b> instances can now also be imported safely from the Modrinth App</li>
+        <li><b>Endless suggestions:</b> with an empty search bar, scrolling in the mod, modpack, shader, pack and plugin search loads more suggestions</li>
+        <li><b>Collapsible headers:</b> the instance and server header can be collapsed with a button or a keyboard shortcut</li>
+        <li><b>Server tracking:</b> ping and player count can be tracked for servers in an instance’s server list</li>
+        <li><b>Light mode:</b> a new light interface that you can turn on in the settings</li>
+        <li><b>World seeds:</b> copy the seed of singleplayer worlds and your own server worlds from the context menu</li>
+      </ul>
+      <h5>Keyboard shortcuts</h5>
+      <ul>
+        <li><code>Alt+Q</code> / <code>Alt+Shift+Q</code>: switch between instances or your own servers</li>
+        <li><code>Alt+W</code>: show or hide the left sidebar</li>
+        <li><code>Alt+E</code>: show or hide the instance or server header</li>
+        <li><code>Alt+R</code>: show or hide both sidebar and header</li>
+        <li><code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code>: switch between tabs</li>
+      </ul>
+      <h4>Fixed</h4>
+      <ul>
+        <li><b>UI polish:</b> nicer text selection, a better fitting <code>Ctrl+F</code> search window and more</li>
+        <li>Reworked, calmer screen for importing instances from other launchers</li>
+        <li><b>Mod search:</b> results for new mods load noticeably faster</li>
+        <li>Fixed the display of the “Install” button for some CurseForge mods</li>
+        <li><b>Paper plugin search:</b> expanded to return more results</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry">
+    <div class="meta">
       <h3>Version 0.3.0</h3>
       <small>26 December 2026</small>
-      <span class="tag">Latest</span>
+      <a class="dl" data-version="0.3.0" href="https://github.com/ch-xedt/Tsuru-Launcher/releases/download/v0.3.0/Tsuru.Launcher_0.3.0_x64-setup.exe">Download</a>
     </div>
     <div>
       <p class="intro">New features and improvements for Tsuru Launcher for Windows.</p>
@@ -418,6 +466,7 @@ code {
     <div class="meta">
       <h3>Version 0.2.0</h3>
       <small>25 December 2026</small>
+      <a class="dl" data-version="0.2.0" href="https://github.com/ch-xedt/Tsuru-Launcher/releases/download/v0.2.0/Tsuru.Launcher_0.2.0_x64-setup.exe">Download</a>
     </div>
     <div>
     <p>New features and fixes for Tsuru Launcher for Windows.</p>
@@ -445,6 +494,7 @@ code {
     <div class="meta">
       <h3>Version 0.1.0</h3>
       <small>23 December 2026</small>
+      <a class="dl" data-version="0.1.0" href="https://github.com/ch-xedt/Tsuru-Launcher/releases/download/v0.1.0/Tsuru.Launcher_0.1.0_x64-setup.exe">Download</a>
     </div>
     <div>
     <p>The first release of Tsuru Launcher for Windows.</p>
@@ -463,5 +513,24 @@ code {
   <p>Tsuru Launcher © 2026 ch-xedt. All rights reserved.</p>
   <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
 </footer>
+<script>
+// Verlinkt direkt auf den Installer der jeweiligen Version; sonst bleibt der Link zur Release-Seite
+fetch("https://api.github.com/repos/ch-xedt/Tsuru-Launcher/releases?per_page=100")
+  .then(r => r.ok ? r.json() : [])
+  .then(releases => {
+    document.querySelectorAll(".dl").forEach(a => {
+      const release = releases.find(r => r.tag_name.replace(/^[^\d]*/, "") === a.dataset.version);
+      if (!release) {
+        // Liste geladen, Version fehlt (noch nicht veröffentlicht): zur Release-Seite statt ins Leere
+        if (releases.length) a.href = "https://github.com/ch-xedt/Tsuru-Launcher/releases";
+        return;
+      }
+      const file = release.assets.find(f => f.name.endsWith(".exe"))
+        ?? release.assets.find(f => f.name.endsWith(".msi"));
+      a.href = file?.browser_download_url ?? release.html_url;
+    });
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
