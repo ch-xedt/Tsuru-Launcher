@@ -54,7 +54,7 @@ Your worlds and your account are looked after. Worlds can be backed up as <code>
 <pre>Server Types:                  Vanilla, Fabric, NeoForge, Paper</pre>
 <pre>Content Sources:               Modrinth and CurseForge (mods, shaders), Modrinth (modpacks, packs)</pre>
 <pre>Modpack Format:                .mrpack import and export</pre>
-<pre>Extras:                        Skin and cape manager, screenshot gallery, Discord Rich Presence, Deep Compatibility Check</pre>
+<pre>Extras:                        Skin and cape manager, screenshot gallery, Discord Rich Presence, Deep Compatibility Check...</pre>
 
 <p align="center">
 <sub><b>FEEDBACK</b></sub>
